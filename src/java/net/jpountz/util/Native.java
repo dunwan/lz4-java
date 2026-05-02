@@ -38,7 +38,11 @@ public enum Native {
   }
 
   private static String arch() {
-    return System.getProperty("os.arch");
+    String arch = System.getProperty("os.arch");
+    if ("arm64".equals(arch)) {
+      return "aarch64";
+    }
+    return arch;
   }
 
   private static OS os() {
